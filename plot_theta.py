@@ -15,6 +15,9 @@ def plot_truth_angles(filename, collection_name="MCParticle"):
         if collection_name not in event.getCollectionNames():
             continue
 
+        if len(theta_list) > 25000:
+            break
+
         col = event.getCollection(collection_name)
         for particle in col:
             momentum = particle.getMomentum()  # returns a list/tuple of 3 floats
@@ -37,7 +40,8 @@ def plot_truth_angles(filename, collection_name="MCParticle"):
 
     # --- Plot polar angle distribution ---
     plt.figure(figsize=(6,4))
-    plt.hist(theta_array, bins=50, range=(0, np.pi), histtype='step', color='blue')
+    plt.hist(theta_array, bins=50, range=(np.min(theta_array), np.max(theta_array)),
+             histtype='step', color='blue', density=True)
     plt.xlabel("θ [rad]")
     plt.ylabel("Number of particles")
     plt.title(f"Polar angle distribution ({collection_name})")
@@ -45,7 +49,8 @@ def plot_truth_angles(filename, collection_name="MCParticle"):
 
     # --- Plot azimuthal angle distribution ---
     plt.figure(figsize=(6,4))
-    plt.hist(phi_array, bins=50, range=(-np.pi, np.pi), histtype='step', color='green')
+    plt.hist(phi_array, bins=50, range=(np.min(phi_array), np.max(phi_array)),
+             histtype='step', color='green', density=True)
     plt.xlabel("φ [rad]")
     plt.ylabel("Number of particles")
     plt.title(f"Azimuthal angle distribution ({collection_name})")
