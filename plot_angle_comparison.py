@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pyLCIO import IOIMPL
 
-def get_angles(filename, collection_name="MCParticle", max_particles=1.0e7):
+def get_angles(filename, collection_name="MCParticle", max_particles=1.0e6):
     reader = IOIMPL.LCFactory.getInstance().createLCReader()
     reader.open(filename)
 
